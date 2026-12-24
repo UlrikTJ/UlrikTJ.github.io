@@ -1,7 +1,7 @@
 // The API's address. This is the only place to change if the server gets a new name.
 const API_BASE = location.hostname === 'localhost'
     ? 'http://localhost:5000'
-    : 'https://ulriktj.duckdns.org';
+    : 'https://api.ulriktj.duckdns.org';
 
 // Call the API and return its JSON. Throws an Error with a message fit for showing.
 async function callApi(path, body) {
