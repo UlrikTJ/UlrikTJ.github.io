@@ -3,6 +3,9 @@
 *.db-journal
 .collector.lock
 
+# Cache written by the research scripts
+OpticSimProj/Workspace/saveddata/
+
 # Secrets and local settings
 .env
 *.env
