@@ -1,26 +1,19 @@
-# Database files
-system_info.db
+# Data written on the server
 *.db
 *.db-journal
-saveddata/
+.collector.lock
 
-# Python virtual environments
-myflask_venv/
+# Secrets and local settings
+.env
+*.env
+
+# Python
+.venv/
 venv/
-env/
-.env/
-
-# No-IP client
-noip-2.1.9-1/
-
-# Python bytecode
 __pycache__/
 *.py[cod]
-*$py.class
+.pytest_cache/
 
-# Log files
 *.log
-
-# OS specific files
 .DS_Store
 Thumbs.db
