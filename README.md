@@ -43,3 +43,12 @@ DuckDNS needs `/etc/duckdns.env`, readable only by root:
     DUCKDNS_TOKEN=...
 
 Then `sudo systemctl enable --now duckdns.timer`.
+
+The API is served at `api.ulriktj.duckdns.org`. DuckDNS points every name under
+`ulriktj.duckdns.org` at the same server; the plain name belongs to Nextcloud. To set up
+nginx the first time:
+
+    sudo cp deploy/nginx-ulriktj-api.conf /etc/nginx/sites-available/ulriktj-api
+    sudo ln -s /etc/nginx/sites-available/ulriktj-api /etc/nginx/sites-enabled/
+    sudo nginx -t && sudo systemctl reload nginx
+    sudo certbot --nginx -d api.ulriktj.duckdns.org
