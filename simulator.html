@@ -2,327 +2,161 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Optic Simulator</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
-  <style>
-    :root {
-      --primary: #3498db;
-      --secondary: #2c3e50;
-      --accent: #e74c3c;
-      --success: #2ecc71;
-      --warning: #f39c12;
-      --danger: #e74c3c;
-      --light: #ecf0f1;
-      --dark: #2c3e50;
-      --gray: #95a5a6;
-      
-      --shadow-sm: 0 2px 5px rgba(0,0,0,0.1);
-      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
-      --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
-      
-      --radius-sm: 4px;
-      --radius-md: 8px;
-      --radius-lg: 12px;
-      
-      --transition: all 0.2s ease;
-    }
-    
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    
-    body {
-      font-family: 'Segoe UI', 'Roboto', sans-serif;
-      background-color: #f8f9fa;
-      color: var(--dark);
-      line-height: 1.6;
-      padding-bottom: 40px;
-    }
-    
-    /* Navigation */
-    nav {
-      background-color: var(--dark);
-      box-shadow: var(--shadow-md);
-      padding: 15px 0;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      margin-bottom: 30px;
-    }
-    
-    .nav-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-    
-    .navbar-brand {
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: white;
-      text-decoration: none;
-    }
-    
-    .nav-links {
-      display: flex;
-      gap: 20px;
-    }
-    
-    .nav-link {
-      color: rgba(255,255,255,0.8);
-      text-decoration: none;
-      padding: 8px 16px;
-      border-radius: var(--radius-sm);
-      transition: var(--transition);
-      font-weight: 500;
-    }
-    
-    .nav-link:hover {
-      color: white;
-      background: rgba(255,255,255,0.1);
-    }
-    
-    .nav-link.active {
-      color: white;
-      background: rgba(255,255,255,0.15);
-    }
-    
-    /* Header */
-    .page-header {
-      text-align: center;
-      margin: 20px 0 40px;
-    }
-    
-    .page-header h1 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: var(--secondary);
-      margin-bottom: 10px;
-    }
-    
-    .page-header p {
-      color: var(--gray);
-      font-size: 1.1rem;
-    }
-    
-    .container {
-      width: 100%;
-      max-width: 1200px;
-      padding: 0 20px;
-      margin: 0 auto;
-    }
-    
-    .card {
-      border-radius: 12px;
-      border: none;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-      margin-bottom: 30px;
-      overflow: hidden;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
-    }
-    
-    .card-header {
-      background-color: var(--primary);
-      color: white;
-      border: none;
-      padding: 15px 20px;
-      font-weight: 600;
-    }
-    
-    .card-body {
-      padding: 20px;
-    }
-    
-    .slider-row {
-      margin-bottom: 25px;
-      position: relative;
-    }
-    
-    .slider-row label {
-      display: block;
-      margin-bottom: 8px;
-      font-weight: 500;
-      font-size: 14px;
-      color: var(--secondary);
-    }
-    
-    .slider-row .form-range {
-      height: 5px;
-    }
-    
-    .slider-row .form-range::-webkit-slider-thumb {
-      background: var(--primary);
-      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    }
-    
-    .value-display {
-      display: inline-block;
-      width: 60px;
-      text-align: center;
-      background-color: var(--primary);
-      color: white;
-      padding: 2px 8px;
-      border-radius: 20px;
-      position: absolute;
-      right: 0;
-      top: 0;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    
-    .btn-primary {
-      background-color: var(--primary);
-      border-color: var(--primary);
-      padding: 10px 24px;
-      font-weight: 600;
-      border-radius: 30px;
-      box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
-      transition: all 0.2s;
-    }
-    
-    .btn-primary:hover {
-      background-color: #2980b9;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
-    }
-    
-    #resultsContainer {
-      margin-top: 25px;
-      padding: 20px;
-      border-radius: 8px;
-      background-color: white;
-      box-shadow: 0 2px 15px rgba(0,0,0,0.05);
-    }
-    
-    .results-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 15px;
-      margin: 15px 0;
-    }
-    
-    .result-item {
-      padding: 15px;
-      border-radius: 8px;
-      background: var(--light-bg);
-      text-align: center;
-    }
-    
-    .result-item strong {
-      display: block;
-      font-size: 24px;
-      color: var(--primary);
-      margin-bottom: 5px;
-    }
-    
-    .result-item span {
-      font-size: 14px;
-      color: var(--secondary);
-    }
-    
-    .visualization-container {
-      background: white;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-      margin: 30px 0;
-    }
-    
-    .viz-title {
-      padding: 15px 20px;
-      background-color: var(--primary);
-      color: white;
-      font-weight: 600;
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    
-    .viz-title i {
-      margin-right: 10px;
-    }
-    
-    .viz-content {
-      padding: 20px;
-    }
-    
-    #simulationImage {
-      width: 100%;
-      border-radius: 8px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    }
-    
-    .parameter-group {
-      background-color: rgba(52, 152, 219, 0.05);
-      border-left: 4px solid var(--primary);
-      padding: 15px;
-      border-radius: 8px;
-      margin-bottom: 25px;
-    }
-    
-    .parameter-group h4 {
-      font-size: 16px;
-      margin-bottom: 15px;
-      color: var(--primary);
-    }
-    
-    .loading {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 200px;
-    }
-    
-    .loading-spinner {
-      width: 40px;
-      height: 40px;
-      border: 4px solid rgba(52, 152, 219, 0.3);
-      border-top: 4px solid var(--primary);
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-    }
-    
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-  </style>
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .slider-row {
+          margin-bottom: 25px;
+          position: relative;
+        }
+
+        .slider-row label {
+          display: block;
+          margin-bottom: 8px;
+          font-weight: 500;
+          font-size: 14px;
+          color: var(--secondary);
+        }
+
+        .slider-row .form-range {
+          height: 5px;
+        }
+
+        .slider-row .form-range::-webkit-slider-thumb {
+          background: var(--primary);
+          box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .value-display {
+          display: inline-block;
+          width: 60px;
+          text-align: center;
+          background-color: var(--primary);
+          color: white;
+          padding: 2px 8px;
+          border-radius: 20px;
+          position: absolute;
+          right: 0;
+          top: 0;
+          font-size: 13px;
+          font-weight: 600;
+        }
+
+        #resultsContainer {
+          margin-top: 25px;
+          padding: 20px;
+          border-radius: 8px;
+          background-color: white;
+          box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .results-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+          gap: 15px;
+          margin: 15px 0;
+        }
+
+        .result-item {
+          padding: 15px;
+          border-radius: 8px;
+          background: var(--light);
+          text-align: center;
+        }
+
+        .result-item strong {
+          display: block;
+          font-size: 24px;
+          color: var(--primary);
+          margin-bottom: 5px;
+        }
+
+        .result-item span {
+          font-size: 14px;
+          color: var(--secondary);
+        }
+
+        .visualization-container {
+          background: white;
+          border-radius: 12px;
+          overflow: hidden;
+          box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+          margin: 30px 0;
+        }
+
+        .viz-title {
+          padding: 15px 20px;
+          background-color: var(--primary);
+          color: white;
+          font-weight: 600;
+          font-size: 18px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+
+        .viz-title i {
+          margin-right: 10px;
+        }
+
+        .viz-content {
+          padding: 20px;
+        }
+
+        #simulationImage {
+          width: 100%;
+          border-radius: 8px;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .parameter-group {
+          background-color: rgba(52, 152, 219, 0.05);
+          border-left: 4px solid var(--primary);
+          padding: 15px;
+          border-radius: 8px;
+          margin-bottom: 25px;
+        }
+
+        .parameter-group h4 {
+          font-size: 16px;
+          margin-bottom: 15px;
+          color: var(--primary);
+        }
+
+        .loading {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          min-height: 200px;
+        }
+    </style>
 </head>
 <body>
-  <nav>
-    <div class="nav-container">
-      <a href="#" class="navbar-brand">Server Monitor</a>
-      <div class="nav-links">
-        <a href="index.html" class="nav-link"><i class="bi bi-cpu"></i> Server Stats</a>
-        <a href="simulator.html" class="nav-link active"><i class="bi bi-lightbulb"></i> Optic Simulator</a>
-        <a href="mathcad.html" class="nav-link"><i class="bi bi-calculator"></i> Mathcad Converter</a>
-      </div>
-    </div>
-  </nav>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="navbar-brand">Server Monitor</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link"><i class="bi bi-cpu"></i> Server Stats</a>
+                <a href="simulator.html" class="nav-link active"><i class="bi bi-lightbulb"></i> Optic Simulator</a>
+                <a href="mathcad.html" class="nav-link"><i class="bi bi-calculator"></i> Mathcad Converter</a>
+            </div>
+        </div>
+    </nav>
 
   <div class="container">
     <header class="page-header">
       <h1>Waveguide Coupling Simulator</h1>
-      <p>Simulate the optical field distribution and coupling efficiency in a tapered waveguide structure</p>
+      <p>Simulate the optical field distribution and coupling efficiency from a waveguide into an optical fiber</p>
     </header>
 
     <div class="row">
       <div class="col-lg-4">
         <div class="card">
           <div class="card-header">
-            <i class="bi bi-sliders"></i> Parameters
+            <span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><i class="bi bi-sliders"></i> Parameters</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span>
           </div>
           <div class="card-body">
             <div class="parameter-group">
@@ -379,9 +213,8 @@
                 <span id="innerRadiusLabel" class="value-display">2100</span>
               </div>
               
-              <!-- Add this slider to the Dimensions parameter group, after the Inner Radius slider -->
               <div class="slider-row" id="glassSizeRow">
-                <label for="glassSizeSlider">Glass Core Size (μm):</label>
+                <label for="glassSizeSlider">Fiber Core Radius (μm):</label>
                 <input
                   type="range"
                   class="form-range"
@@ -417,7 +250,7 @@
                   id="arThicknessSlider"
                   min="10"
                   max="500"
-                  step="10"
+                  step="1"
                   value="88"
                   oninput="updateLabel('arThicknessLabel', this.value)"
                 />
@@ -474,18 +307,33 @@
               </div>
               
               <div class="slider-row">
-                <label for="glassIndexSlider">Glass Index (nglass):</label>
+                <label for="glassIndexSlider">Fiber Core Index:</label>
                 <input
                   type="range"
                   class="form-range"
                   id="glassIndexSlider"
                   min="1.0"
                   max="2.0"
-                  step="0.05"
+                  step="0.0001"
                   value="1.49"
                   oninput="updateLabel('glassIndexLabel', this.value)"
                 />
                 <span id="glassIndexLabel" class="value-display">1.49</span>
+              </div>
+
+              <div class="slider-row">
+                <label for="glassCladdingSlider">Fiber Cladding Index:</label>
+                <input
+                  type="range"
+                  class="form-range"
+                  id="glassCladdingSlider"
+                  min="1.0"
+                  max="2.0"
+                  step="0.0001"
+                  value="1.4533"
+                  oninput="updateLabel('glassCladdingLabel', this.value)"
+                />
+                <span id="glassCladdingLabel" class="value-display">1.4533</span>
               </div>
             </div>
             
@@ -508,7 +356,7 @@
               </div>
               
               <div class="slider-row">
-                <label for="glassDistanceSlider">Glass Distance (nm):</label>
+                <label for="glassDistanceSlider">Distance to Fiber (nm):</label>
                 <input
                   type="range"
                   class="form-range"
@@ -538,7 +386,7 @@
               </div>
             </div>
     
-            <button onclick="runSimulation()" class="btn btn-primary w-100 mt-3">
+            <button id="runButton" onclick="runSimulation()" class="btn btn-primary w-100 mt-3">
               <i class="bi bi-play-fill"></i> Run Simulation
             </button>
           </div>
@@ -549,315 +397,12 @@
         <div id="resultsContainer" class="mb-4">
           <h3>Set your parameters and run the simulation</h3>
           <p>Adjust the sliders on the left to configure your waveguide structure, then click "Run Simulation" to see results.</p>
-          <!-- Add this div for loading visualization -->
-          <div id="loadingViz" class="loading" style="display: none;">
-            <div class="loading-spinner"></div>
-            <small id="vizStatus" style="margin-left: 10px;"></small>
-          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <script>
-    // Define all your functions before window.onload
-    function updateLabel(labelId, value) {
-      document.getElementById(labelId).textContent = value;
-    }
-    
-    function showLoading() {
-      const loadingElement = document.getElementById('loadingViz');
-      if (loadingElement) loadingElement.style.display = 'flex';
-      
-      const simulationImage = document.getElementById('simulationImage');
-      if (simulationImage) simulationImage.style.display = 'none';
-      
-      const vizStatus = document.getElementById('vizStatus');
-      if (vizStatus) vizStatus.textContent = 'Calculating...';
-    }
-    
-    function hideLoading() {
-      const loadingElement = document.getElementById('loadingViz');
-      if (loadingElement) loadingElement.style.display = 'none';
-      
-      const vizStatus = document.getElementById('vizStatus');
-      if (vizStatus) vizStatus.textContent = '';
-    }
-    
-    function getEfficiencyColor(efficiency) {
-      if (efficiency > 80) return 'rgba(46, 204, 113, 0.15)'; // Green
-      if (efficiency > 50) return 'rgba(52, 152, 219, 0.15)'; // Blue
-      if (efficiency > 30) return 'rgba(241, 196, 15, 0.15)'; // Yellow
-      return 'rgba(231, 76, 60, 0.15)'; // Red
-    }
-    
-    function runSimulation() {
-      // Get structure type
-      const structureType = document.getElementById('structureTypeSelect').value;
-      
-      // Get parameter values from all sliders
-      const outerRadius = parseFloat(document.getElementById('radiusSlider').value) * 1e-6; // μm to meters
-      const innerRadius = parseFloat(document.getElementById('innerRadiusSlider').value) * 1e-9; // nm to meters
-      const n1 = parseFloat(document.getElementById('n1Slider').value);
-      const n2 = parseFloat(document.getElementById('n2Slider').value);
-      const glassIndex = parseFloat(document.getElementById('glassIndexSlider').value);
-      const modes = parseInt(document.getElementById('modesSlider').value);
-      const glassDistance = parseFloat(document.getElementById('glassDistanceSlider').value) * 1e-9; // nm to meters
-      const wavelength = parseFloat(document.getElementById('wavelengthSlider').value) * 1e-9; // nm to meters
-      
-      // Get glass size from the slider or use preset values for fiber types
-      let glassSize;
-      const fiberType = document.getElementById('fiberTypeSelect').value;
-      if (fiberType === 'UHNA3') {
-        glassSize = 1.8e-6; // 1.8 μm for UHNA3
-      } else if (fiberType === '780HP') {
-        glassSize = 4.4e-6; // 4.4 μm for 780HP
-      } else {
-        // Custom settings - use the slider value
-        glassSize = parseFloat(document.getElementById('glassSizeSlider').value) * 1e-6; // μm to meters
-      }
-      
-      // Structure-specific parameters
-      let taperAngle = 0;
-      let arThickness = 0;
-      let arIndex = 0;
-      
-      if (structureType === 'taper') {
-        taperAngle = parseFloat(document.getElementById('taperAngleSlider').value);
-      } else if (structureType === 'ar_coating') {
-        arThickness = parseFloat(document.getElementById('arThicknessSlider').value) * 1e-9; // nm to meters
-        arIndex = parseFloat(document.getElementById('arIndexSlider').value);
-      }
-      
-      // Show loading state
-      document.getElementById('resultsContainer').innerHTML = `
-        <div class="loading">
-          <div class="loading-spinner"></div>
-        </div>
-      `;
-      showLoading();
-      
-      // Call the server-side simulation with structure-specific parameters
-      fetch('https://serverstatsapi.ddns.net/simulate', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          type_of_structure: structureType,
-          outerRadius,
-          innerRadius,
-          n1,
-          n2,
-          glassIndex,
-          glass_size: glassSize, // Add the glass_size parameter
-          taperAngle,
-          n_ar: arIndex,
-          thickness_of_ar_coating: arThickness,
-          modes,
-          glassDistance,
-          wavelength
-        })
-      })
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        return response.json();
-      })
-      .then(data => {
-        hideLoading();
-        
-        // Display the results in a more modern layout
-        document.getElementById('resultsContainer').innerHTML = `
-          <h3 class="mb-3">Simulation Results</h3>
-          
-          <div class="result-item" style="background: ${getEfficiencyColor(data.efficiency)}">
-            <strong>${data.efficiency.toFixed(1)}%</strong>
-            <span>Coupling Efficiency</span>
-          </div>
-          
-          <div class="visualization-container mt-4">
-            <div class="viz-title">
-              <span><i class="bi bi-hdd-stack"></i> Electric Field Distribution</span>
-              <small id="vizStatus"></small>
-            </div>
-            <div class="viz-content">
-              <div id="heatmapContainer">
-                <img id="simulationImage" 
-                     style="display: block; width: 100%;" 
-                     src="${data.heatmap}" 
-                     alt="Electric Field Distribution - Generated by Python Backend"
-                />
-              </div>
-            </div>
-          </div>
-          
-          <h5 class="mt-4 mb-3">Configuration</h5>
-          <div class="row">
-            <div class="col-md-6">
-              <ul class="list-group">
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                  Outer Radius
-                  <span class="badge bg-primary rounded-pill">${(outerRadius*1e6).toFixed(1)} μm</span>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                  Inner Radius
-                  <span class="badge bg-primary rounded-pill">${(innerRadius*1e9).toFixed(0)} nm</span>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                  Taper Angle
-                  <span class="badge bg-primary rounded-pill">${taperAngle}°</span>
-                </li>
-              </ul>
-            </div>
-            <div class="col-md-6">
-              <ul class="list-group">
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                  Core Index (n1)
-                  <span class="badge bg-primary rounded-pill">${n1.toFixed(2)}</span>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                  Modes
-                  <span class="badge bg-primary rounded-pill">${modes}</span>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                  Wavelength
-                  <span class="badge bg-primary rounded-pill">${(wavelength*1e9).toFixed(0)} nm</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        `;
-        
-        // We directly use the Python-generated heatmap now, no need for client-side generation
-      })
-      .catch(error => {
-        hideLoading();
-        console.error('Error:', error);
-        document.getElementById('resultsContainer').innerHTML = `
-          <div class="alert alert-danger" role="alert">
-            <h4 class="alert-heading">Simulation Service Unavailable</h4>
-            <p>The simulation server is currently offline or experiencing technical difficulties.</p>
-            <hr>
-            <p class="mb-0">Please try again later or contact the system administrator.</p>
-            <ul>
-              <li>Check your internet connection</li>
-              <li>Verify the server is running</li>
-              <li>Contact Ulrik if the issue persists and you really need to see it</li>
-            </ul>
-          </div>
-        `;
-        
-        // Remove any fallback calculations - all simulations must come from Python backend
-      });
-    }
-    
-
-    
-    // generateHeatmap function removed - all simulations now use Python backend only
-    function generateHeatmap(innerRadius, outerRadius, n1, taperAngle, modes) {
-      console.log('Client-side calculation disabled. All simulations use Python backend.');
-      // This function has been intentionally disabled to ensure all calculations
-      // are performed by the accurate Python backend simulation engine.
-    }    // Single window.onload function
-    window.onload = function() {
-      console.log('Window loaded');
-      console.log('runSimulation exists: ', typeof runSimulation === 'function');
-      
-      // Initialize structure type fields
-      updateStructureTypeFields();
-      
-      // Initialize fiber type fields
-      updateFiberTypeFields();
-      
-      // Add null check here
-      const loadingElement = document.getElementById('loadingViz');
-      if (loadingElement) loadingElement.style.display = 'none';
-    };
-
-    function updateStructureTypeFields() {
-      const structureType = document.getElementById('structureTypeSelect').value;
-      const taperAngleRow = document.getElementById('taperAngleSlider').parentNode;
-      const arCoatingThicknessRow = document.getElementById('arCoatingThicknessRow');
-      const arCoatingIndexRow = document.getElementById('arCoatingIndexRow');
-      
-      // Hide all structure-specific fields first
-      taperAngleRow.style.display = 'none';
-      arCoatingThicknessRow.style.display = 'none';
-      arCoatingIndexRow.style.display = 'none';
-      
-      // Then show only the ones relevant for selected structure
-      if (structureType === 'taper') {
-        taperAngleRow.style.display = 'block';
-      } else if (structureType === 'ar_coating') {
-        arCoatingThicknessRow.style.display = 'block';
-        arCoatingIndexRow.style.display = 'block';
-      }
-      // 'flat' type doesn't need additional fields
-    }
-
-    // Add this function near the other JavaScript functions (around line 901)
-    function updateFiberTypeFields() {
-      const fiberType = document.getElementById('fiberTypeSelect').value;
-      
-      // Enable all sliders by default (for custom mode)
-      document.getElementById('n1Slider').disabled = false;
-      document.getElementById('n2Slider').disabled = false;
-      document.getElementById('glassIndexSlider').disabled = false;
-      document.getElementById('wavelengthSlider').disabled = false;
-      document.getElementById('glassSizeSlider').disabled = false;
-      
-      // Apply preset values based on fiber type
-      if (fiberType === 'UHNA3') {
-        // UHNA3 fiber specs
-        document.getElementById('n1Slider').value = '1.4949';
-        document.getElementById('n2Slider').value = '1.4533';
-        document.getElementById('wavelengthSlider').value = '800';
-        document.getElementById('glassSizeSlider').value = '1.8';
-        
-        // Set the glass parameters
-        document.getElementById('glassIndexSlider').value = '1.4949';
-        
-        // Update labels
-        updateLabel('n1Label', '1.4949');
-        updateLabel('n2Label', '1.4533');
-        updateLabel('wavelengthLabel', '800');
-        updateLabel('glassIndexLabel', '1.4949');
-        updateLabel('glassSizeLabel', '1.8');
-        
-        // Disable sliders for preset values
-        document.getElementById('n1Slider').disabled = true;
-        document.getElementById('n2Slider').disabled = true;
-        document.getElementById('wavelengthSlider').disabled = true;
-        document.getElementById('glassIndexSlider').disabled = true;
-        document.getElementById('glassSizeSlider').disabled = true;
-        
-      } else if (fiberType === '780HP') {
-        // 780HP fiber specs
-        document.getElementById('n1Slider').value = '1.4571';
-        document.getElementById('n2Slider').value = '1.4517';
-        document.getElementById('wavelengthSlider').value = '900';
-        document.getElementById('glassSizeSlider').value = '4.4';
-        
-        // Set the glass parameters
-        document.getElementById('glassIndexSlider').value = '1.4571';
-        
-        // Update labels
-        updateLabel('n1Label', '1.4571');
-        updateLabel('n2Label', '1.4517');
-        updateLabel('wavelengthLabel', '900');
-        updateLabel('glassIndexLabel', '1.4571');
-        updateLabel('glassSizeLabel', '4.4');
-        
-        // Disable sliders for preset values
-        document.getElementById('n1Slider').disabled = true;
-        document.getElementById('n2Slider').disabled = true;
-        document.getElementById('wavelengthSlider').disabled = true;
-        document.getElementById('glassIndexSlider').disabled = true;
-        document.getElementById('glassSizeSlider').disabled = true;
-      }
-    }
-  </script>
+  <script src="assets/config.js"></script>
+  <script src="assets/simulator.js"></script>
 </body>
 </html>

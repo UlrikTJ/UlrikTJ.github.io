@@ -1,0 +1,13 @@
+[Unit]
+Description=Point the DuckDNS name at this server
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+# Holds DUCKDNS_DOMAINS and DUCKDNS_TOKEN. Not in the repo, since the token is secret.
+EnvironmentFile=/etc/duckdns.env
+# The settings go to curl on stdin, so the token isn't visible in the process list.
+# DuckDNS answers OK or KO; grep makes KO count as a failure.
+ExecStart=/bin/sh -c 'printf "url=\"https://www.duckdns.org/update?domains=%%s&token=%%s&ip=\"\n" "$DUCKDNS_DOMAINS" "$DUCKDNS_TOKEN" | curl -fsS --max-time 30 -K - | grep -q OK'

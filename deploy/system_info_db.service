@@ -1,0 +1,7 @@
+[Unit]
+Description=Collect a minute of system info
+
+[Service]
+Type=oneshot
+User=mainserver
+ExecStart=/home/mainserver/myflask_venv/bin/python /home/mainserver/UlrikTJ.github.io/server/collector.py
