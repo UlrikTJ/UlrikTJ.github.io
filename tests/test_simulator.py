@@ -83,3 +83,15 @@ def test_image(structure):
     result = simulator.simulate_optical_structure(structure, **BASE)
     assert result["heatmap"].startswith("data:image/png;base64,")
     assert 0 < result["efficiency"] <= 100
+
+
+@pytest.mark.parametrize("structure", ["flat", "ar_coating", "taper"])
+def test_drawn_lengths_do_not_change_the_efficiency(structure, monkeypatch):
+    def efficiency():
+        return simulator.simulate_optical_structure(
+            structure, outer_radius=10e-6, number_of_modes=30, taper_angle=10, n_ar=1.9,
+            thickness_of_ar_coating=1.2e-7, inner_radius=1e-6, n1=3.5, return_image=False
+        )["efficiency"]
+    longer = efficiency()
+    monkeypatch.setattr(simulator, "LEAD_IN", 0)
+    assert efficiency() == pytest.approx(longer, rel=1e-6)

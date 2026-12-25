@@ -12,14 +12,15 @@
     <meta property="og:url" content="https://ulriktj.github.io/">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/index.css">
-    <link rel="stylesheet" href="assets/portfolio.css">
+    <link rel="stylesheet" href="assets/site.css">
 </head>
 
 <body>
-    <header class="hero">
+    <header class="top">
         <nav aria-label="Main">
             <a class="brand" href="index.html">Ulrik</a>
             <div>
+                <a href="index.html" aria-current="page">Projects</a>
                 <a href="simulator.html">Simulator</a>
                 <a href="mathcad.html">Converter</a>
                 <a href="server.html">Server</a>
@@ -42,16 +43,28 @@
 
     <main>
         <article class="project">
-            <img src="assets/matchwire-layout.webp" width="1000" height="600" loading="lazy"
-                alt="Close-up of the MatchWire chip layout, with rows of coloured logic cells">
+            <div>
+                <img src="assets/matchwire-layout.webp" width="1000" height="600" loading="lazy"
+                    alt="Close-up of the MatchWire chip layout, with rows of coloured logic cells">
+                <div class="rules" id="rules">
+                    <p>Click the inputs. Every rule checks them at the same moment.</p>
+                    <table>
+                        <thead></thead>
+                        <tbody></tbody>
+                    </table>
+                    <p class="note">A simplified example. X means "don't care", and the top match wins.</p>
+                </div>
+            </div>
             <div>
                 <h2>MatchWire</h2>
-                <p class="lead">One chip that can be programmed to speak 43 different protocols.</p>
-                <p>A microcontroller usually has a separate circuit each for UART, SPI and I²C. MatchWire runs them all as tables of
-                    rules, and checks every rule at once on every clock cycle. It has programs for everything from
-                    simple serial ports to CAN, USB signalling and whole Ethernet frames.</p>
-                <p>I built it for the Jane Street Protocol Emulator ASIC Competition, on Tiny Tapeout's 130 nm process.
-                    The safety logic is checked with formal proofs as well as simulation.</p>
+                <p class="lead">A chip that checks its whole program at once, every clock cycle.</p>
+                <p>A CPU keeps its program in SRAM and works through it one instruction at a time. MatchWire keeps its
+                    program right in the flip-flops. All 48 rules are compared with the inputs in the same clock cycle, and
+                    the winning rule decides what the pins do next.</p>
+                <p>The rules are ternary: each bit has to be 0, has to be 1, or doesn't matter. One rule can then cover a
+                    whole group of situations, so 48 are enough to speak protocols like I²C, CAN and Ethernet. There are
+                    43 ready-made programs so far.</p>
+                <p>I made it for the Jane Street Protocol Emulator ASIC Competition, on Tiny Tapeout's 130 nm process.</p>
                 <p class="made-with">Chisel, Verilog, Python, formal verification</p>
                 <p class="links">
                     <a class="button" href="https://ulriktj.github.io/matchwire-asic/">See the chip in 3D</a>
@@ -67,10 +80,9 @@
                 <h2>Waveguide coupling simulator</h2>
                 <p class="lead">How much light makes it from a tiny pillar into an optical fiber?</p>
                 <p>The solver splits the structure into layers, finds the modes of light in each one, and follows
-                    them through with scattering matrices. You can change the shape, coating and fiber, and see the
-                    efficiency and the field.</p>
-                <p>I wrote the research code with Leif Pedersen for a project at DTU, then turned it into a web app that runs
-                    on my own server.</p>
+                    them through with scattering matrices.</p>
+                <p>Leif Pedersen, Malthe Sierslev and I wrote the research code for a project at DTU. I then turned it
+                    into a page where you can drag the sliders and watch the light change.</p>
                 <p class="made-with">Python, NumPy, SciPy, Flask</p>
                 <p class="links">
                     <a class="button" href="simulator.html">Run a simulation</a>
@@ -85,12 +97,13 @@
                     alt="Mp3Player's icon, a neon music note"></div>
             <div>
                 <h2>Mp3Player</h2>
-                <p class="lead">An Android music player that knows where the chorus is.</p>
-                <p>It works out the structure of each song, so you can skip the intro or keep only the choruses. Cuts
-                    land on the beat, and a small neural network helps them avoid the middle of a word.</p>
-                <p>The app is paired with a home server that analyses the music. It also recognises voice commands on
-                    the phone itself, for when your hands are on the handlebars.</p>
-                <p class="made-with">Kotlin, Python, audio analysis, neural networks</p>
+                <p class="lead">A music player for people who skip to the good part.</p>
+                <p>It splits every song into its intro, verses, chorus and so on, and you pick which ones to play. Skip a
+                    long intro, drop a guest verse, or just play the choruses. The jumps land on the beat, so they don't
+                    sound like someone hit fast forward.</p>
+                <p>You also get to mess with the shuffle. Make a song up to five times more likely, or ten times less. It
+                    pays attention, too: songs you keep skipping come up less, and songs you skip to come up more.</p>
+                <p class="made-with">Android, Kotlin, Python, audio analysis</p>
                 <p class="links">
                     <a class="button" href="https://github.com/UlrikTJ/Mp3Player/releases">Get the app</a>
                     <a href="https://github.com/UlrikTJ/Mp3Player">Code</a>

@@ -1,167 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mathcad to LaTeX Converter</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
-    <link rel="stylesheet" href="assets/style.css">
-    <style>
-        .btn-outline-secondary {
-          border-radius: 20px;
-          font-size: 0.8rem;
-        }
-
-        #latexOutput {
-          background-color: var(--light);
-          padding: 15px;
-          border-radius: 8px;
-          font-family: 'Courier New', Courier, monospace;
-          margin-top: 10px;
-          min-height: 50px;
-          word-break: break-all;
-          border: 1px solid #ddd;
-        }
-
-        #previewContainer {
-          background-color: white;
-          padding: 30px;
-          border-radius: 8px;
-          min-height: 150px;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          font-size: 1.5rem;
-          border: 1px solid #eee;
-          overflow: hidden;
-          width: 100%;
-        }
-
-        mjx-container {
-          max-width: 100% !important;
-          min-width: 0 !important;
-          display: flex !important;
-          justify-content: center !important;
-        }
-
-        mjx-container svg {
-          max-width: 100% !important;
-          height: auto !important;
-        }
-
-        textarea.form-control {
-          border-radius: 8px;
-          border: 1px solid #ddd;
-          padding: 15px;
-          font-family: 'Courier New', Courier, monospace;
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathcad to LaTeX</title>
+    <meta name="description" content="Paste an equation from Mathcad and get LaTeX for your report.">
+    <meta property="og:title" content="Mathcad to LaTeX">
+    <meta property="og:description" content="Paste an equation from Mathcad and get LaTeX for your report.">
+    <meta property="og:image" content="https://ulriktj.github.io/assets/preview.jpg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/index.css">
+    <link rel="stylesheet" href="assets/site.css">
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
 </head>
-<body>
-    <nav>
-        <div class="nav-container">
-            <a href="index.html" class="navbar-brand">Ulrik</a>
-            <div class="nav-links">
-                <a href="index.html" class="nav-link"><i class="bi bi-grid"></i> Projects</a>
-                <a href="simulator.html" class="nav-link"><i class="bi bi-lightbulb"></i> Optic Simulator</a>
-                <a href="mathcad.html" class="nav-link active"><i class="bi bi-calculator"></i> Mathcad Converter</a>
-                <a href="server.html" class="nav-link"><i class="bi bi-cpu"></i> Server Stats</a>
-            </div>
-        </div>
-    </nav>
 
-  <div class="container">
-    <header class="page-header">
-      <h1>Mathcad to LaTeX Translator</h1>
-      <p>Convert Mathcad expressions into clean LaTeX code for documentation and reports</p>
+<body>
+    <header class="top">
+        <nav aria-label="Main">
+            <a class="brand" href="index.html">Ulrik</a>
+            <div>
+                <a href="index.html">Projects</a>
+                <a href="simulator.html">Simulator</a>
+                <a href="mathcad.html" aria-current="page">Converter</a>
+                <a href="server.html">Server</a>
+                <a href="https://github.com/UlrikTJ">GitHub</a>
+            </div>
+        </nav>
+        <div class="intro">
+            <h1>Mathcad in, LaTeX out</h1>
+            <p>Paste an equation from Mathcad and copy the LaTeX into your report.</p>
+        </div>
     </header>
 
-    <div class="row">
-      <div class="col-lg-12">
-        <div class="card">
-          <div class="card-header">
-            <span><i class="bi bi-code-square"></i> Input Mathcad Expression</span>
-          </div>
-          <div class="card-body">
-            <textarea id="mathcadInput" class="form-control" rows="5" placeholder="Enter Mathcad code here... e.g., (@INTEGRAL 0 1 (^ x 2) x)"></textarea>
-            <div class="d-flex justify-content-between align-items-center mt-3">
-              <div id="statusMessage" class="text-muted small"></div>
-              <button onclick="convertExpression()" class="btn btn-primary">
-                <i class="bi bi-arrow-repeat"></i> Convert to LaTeX
-              </button>
+    <main>
+        <div class="converter">
+            <section>
+                <label for="mathcadInput">Mathcad</label>
+                <textarea id="mathcadInput" rows="6" spellcheck="false">(@INTEGRAL 0 1 (^ x 2) x)</textarea>
+                <p class="note">In Mathcad, highlight the text inside the equation before you copy it. If you copy the
+                    whole box, you get a picture instead.</p>
+            </section>
+            <section>
+                <div class="label-row"><span id="latexLabel">LaTeX</span> <button type="button" id="copy">Copy</button></div>
+                <output id="latexOutput" for="mathcadInput" aria-labelledby="latexLabel"></output>
+                <div id="preview" aria-label="Preview"></div>
+                <p id="statusMessage" class="note" role="status"></p>
+            </section>
+        </div>
+
+        <section class="try" aria-labelledby="examples">
+            <h2 id="examples">Try an example</h2>
+            <div class="chips">
+                <button type="button">(/ x y)</button>
+                <button type="button">(+ (* 2 x) (/ y z))</button>
+                <button type="button">(@NTHROOT 3 x)</button>
+                <button type="button">(@DERIV x 1 (^ x 2))</button>
+                <button type="button">(@APPLY sin (@ARGS α))</button>
+                <button type="button">(@INTEGRAL 0 1 (^ x 2) x)</button>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
+        </section>
 
-    <div class="row">
-      <div class="col-lg-6">
-        <div class="card">
-          <div class="card-header">
-            <span><i class="bi bi-eye"></i> Preview</span>
-          </div>
-          <div class="card-body">
-            <div id="previewContainer">
-              <div class="text-muted">Preview will appear here</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-6">
-        <div class="card">
-          <div class="card-header">
-            <span><i class="bi bi-filetype-tex"></i> LaTeX Code</span>
-            <button onclick="copyToClipboard(this)" class="btn btn-sm btn-outline-light">
-              <i class="bi bi-clipboard"></i> Copy
-            </button>
-          </div>
-          <div class="card-body">
-            <div id="latexOutput">Waiting for input...</div>
-          </div>
-        </div>
-      </div>
-    </div>
+        <section class="about" aria-labelledby="how">
+            <h2 id="how">How it works</h2>
+            <p>Behind the scenes, Mathcad writes equations with the operator first, so <code>x / y</code> is
+                <code>(/ x y)</code>. The converter reads that structure from the inside out and writes each piece as LaTeX.
+                The <a href="https://github.com/UlrikTJ/Mathcad2LaTex">code is on GitHub</a>.</p>
+        </section>
+    </main>
 
-    <div class="card mt-4">
-      <div class="card-header">
-        <span><i class="bi bi-info-circle"></i> Examples</span>
-      </div>
-      <div class="card-body">
-        <div class="row">
-          <div class="col-md-4">
-            <h6>Basic</h6>
-            <ul class="small">
-              <li><code>(+ a b c)</code> -> a + b + c</li>
-              <li><code>(/ x y)</code> -> \frac{x}{y}</li>
-              <li><code>(^ x 2)</code> -> x^{2}</li>
-            </ul>
-          </div>
-          <div class="col-md-4">
-            <h6>Advanced</h6>
-            <ul class="small">
-              <li><code>(@INTEGRAL 0 1 x^2 x)</code></li>
-              <li><code>(@DERIV x 1 (^ x 2))</code></li>
-              <li><code>(@NTHROOT 2 x)</code></li>
-            </ul>
-          </div>
-          <div class="col-md-4">
-            <h6>Greek & Symbols</h6>
-            <ul class="small">
-              <li><code>α, β, γ, δ...</code></li>
-              <li><code>(@APPLY sin (@ARGS x))</code></li>
-              <li><code>(@IS x y)</code> -> x = y</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+    <footer>
+        <p>Next: <a href="server.html">see how the server is doing</a></p>
+    </footer>
 
-  <script src="assets/config.js"></script>
-  <script src="assets/mathcad.js"></script>
+    <script src="assets/config.js"></script>
+    <script src="assets/mathcad.js"></script>
 </body>
+
 </html>
