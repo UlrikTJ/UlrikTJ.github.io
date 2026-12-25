@@ -79,7 +79,7 @@ async function runSimulation() {
             wavelength: slider('wavelengthSlider') * 1e-9,
             glassIndex: slider('glassIndexSlider'),
             glassCladdingIndex: slider('glassCladdingSlider'),
-            glassSize: slider('glassSizeSlider') * 1e-6,
+            glassSize: slider('glassSizeSlider') / 2 * 1e-6, // the API takes the core's radius
             glassDistance: slider('glassDistanceSlider') * 1e-9,
             taperAngle: slider('taperAngleSlider'),
             arIndex: slider('arIndexSlider'),
