@@ -1,7 +1,7 @@
 # ulriktj.github.io
 
-A server status dashboard, an optical coupling simulator and a Mathcad to LaTeX
-converter. GitHub Pages serves the pages from the root of `main`; they call an API that
+My portfolio, with an optical coupling simulator, a Mathcad to LaTeX converter and a
+server status dashboard you can use in the browser. GitHub Pages serves the pages from the root of `main`; they call an API that
 runs on my own server.
 
 | Path | What it is |
