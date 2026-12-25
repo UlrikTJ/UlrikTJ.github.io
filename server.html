@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live server stats</title>
+    <meta name="description" content="Live readings from the home server behind ulriktj.github.io.">
+    <meta property="og:title" content="Live server stats">
+    <meta property="og:description" content="Live readings from the home server behind ulriktj.github.io.">
+    <meta property="og:image" content="https://ulriktj.github.io/assets/preview.jpg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/index.css">
+    <link rel="stylesheet" href="assets/site.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/luxon@2.x/build/global/luxon.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.x/dist/chartjs-adapter-luxon.min.js"></script>
+</head>
+
+<body>
+    <header class="top">
+        <nav aria-label="Main">
+            <a class="brand" href="index.html">Ulrik</a>
+            <div>
+                <a href="index.html">Projects</a>
+                <a href="simulator.html">Simulator</a>
+                <a href="mathcad.html">Converter</a>
+                <a href="server.html" aria-current="page">Server</a>
+                <a href="https://github.com/UlrikTJ">GitHub</a>
+            </div>
+        </nav>
+        <div class="intro">
+            <h1>The server behind this site</h1>
+            <p>It runs the simulator, my files and my notes, and writes down how it's feeling once a minute.</p>
+        </div>
+    </header>
+
+    <main>
+        <p id="status-message" class="note" role="status"></p>
+        <dl class="readings">
+            <div><dt>CPU</dt><dd id="cpu-usage">–</dd></div>
+            <div><dt>Memory</dt><dd id="memory-usage">–</dd></div>
+            <div><dt>Disk</dt><dd id="disk-usage">–</dd></div>
+            <div><dt>Graphics card</dt><dd id="gpu-usage">–</dd></div>
+            <div><dt>CPU temperature</dt><dd id="cpu-temp">–</dd></div>
+            <div><dt>Graphics temperature</dt><dd id="gpu-temp">–</dd></div>
+            <div><dt>SSD temperature</dt><dd id="nvme-temp">–</dd></div>
+            <div><dt>Running for</dt><dd id="uptime">–</dd></div>
+        </dl>
+        <details class="cores">
+            <summary>Every CPU core</summary>
+            <div id="core-usage"></div>
+        </details>
+
+        <div class="ranges" role="group" aria-label="Time range">
+            <button type="button" data-range="10min">10 min</button>
+            <button type="button" data-range="hour">Hour</button>
+            <button type="button" data-range="day">Day</button>
+            <button type="button" data-range="week">Week</button>
+            <button type="button" data-range="month">Month</button>
+            <button type="button" data-range="6month">6 months</button>
+            <button type="button" data-range="year">Year</button>
+        </div>
+        <section class="chart" aria-labelledby="cpuGraph-title">
+            <h2 id="cpuGraph-title">CPU use (%)</h2>
+            <div><canvas id="cpuGraph" role="img" aria-labelledby="cpuGraph-title"></canvas></div>
+        </section>
+        <section class="chart" aria-labelledby="memoryGraph-title">
+            <h2 id="memoryGraph-title">Memory and disk (%)</h2>
+            <div><canvas id="memoryGraph" role="img" aria-labelledby="memoryGraph-title"></canvas></div>
+        </section>
+        <section class="chart" aria-labelledby="temperatureGraph-title">
+            <h2 id="temperatureGraph-title">Temperature (°C)</h2>
+            <div><canvas id="temperatureGraph" role="img" aria-labelledby="temperatureGraph-title"></canvas></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Next: <a href="index.html">back to the projects</a></p>
+    </footer>
+
+    <script src="assets/config.js"></script>
+    <script src="assets/dashboard.js"></script>
+</body>
+
+</html>

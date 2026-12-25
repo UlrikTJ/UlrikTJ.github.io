@@ -1,39 +1,47 @@
 const input = document.getElementById('mathcadInput');
 const output = document.getElementById('latexOutput');
+const preview = document.getElementById('preview');
 const statusMessage = document.getElementById('statusMessage');
+const copyButton = document.getElementById('copy');
 
-function showStatus(message, style) {
-    statusMessage.textContent = message;
-    statusMessage.className = `small ${style}`;
-}
-
-async function convertExpression() {
+let latest = 0;
+async function convert() {
+    const id = ++latest;
     const expression = input.value.trim();
-    if (!expression) {
-        showStatus('Please enter an expression', 'text-danger');
-        return;
+    let latex = '';
+    let message = '';
+    if (expression) {
+        try {
+            ({ latex } = await callApi('/mathcad_to_latex', { expression }));
+        } catch (error) {
+            message = error.message;
+        }
     }
-    showStatus('Converting...', 'text-muted');
-    try {
-        const { latex } = await callApi('/mathcad_to_latex', { expression });
-        output.textContent = latex;
-        const preview = document.getElementById('previewContainer');
-        preview.textContent = `\\[ ${latex} \\]`;
-        showStatus('Converted successfully!', 'text-success');
-        await MathJax.typesetPromise([preview]);
-    } catch (error) {
-        showStatus(error.message, 'text-danger');
-    }
+    if (id !== latest) return; // the text has changed since
+    output.textContent = latex;
+    statusMessage.textContent = message;
+    copyButton.disabled = !latex;
+    preview.textContent = latex && `\\[ ${latex} \\]`;
+    // Until MathJax has loaded this does nothing; it then renders the page by itself.
+    await window.MathJax?.typesetPromise?.([preview]);
 }
 
-async function copyToClipboard(button) {
-    if (output.textContent === 'Waiting for input...') return;
-    await navigator.clipboard.writeText(output.textContent);
-    const original = button.innerHTML;
-    button.innerHTML = '<i class="bi bi-check"></i> Copied!';
-    setTimeout(() => { button.innerHTML = original; }, 2000);
-}
-
-input.addEventListener('keydown', event => {
-    if (event.ctrlKey && event.key === 'Enter') convertExpression();
+let timer;
+input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(convert, 300);
 });
+
+document.querySelectorAll('.chips button').forEach(button => button.addEventListener('click', () => {
+    input.value = button.textContent;
+    convert();
+    input.scrollIntoView({ block: 'center' });
+}));
+
+copyButton.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(output.textContent);
+    copyButton.textContent = 'Copied';
+    setTimeout(() => { copyButton.textContent = 'Copy'; }, 2000);
+});
+
+convert();

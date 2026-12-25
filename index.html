@@ -4,374 +4,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Server Status</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-    <script src="https://cdn.jsdelivr.net/npm/luxon@2.x/build/global/luxon.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.x/dist/chartjs-adapter-luxon.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="assets/style.css">
-    <style>
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-            margin-bottom: 40px;
-        }
-
-        .stat-card {
-            background: white;
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-sm);
-            padding: 20px;
-            transition: var(--transition);
-            border-top: 4px solid var(--primary);
-        }
-
-        .stat-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .stat-card-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        .stat-card-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--light);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 15px;
-        }
-
-        .stat-card-icon i {
-            font-size: 1.2rem;
-            color: var(--primary);
-        }
-
-        .stat-card-title {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--gray);
-        }
-
-        .stat-card-value {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--secondary);
-        }
-
-        .stat-card-cpu {
-            border-top-color: #3498db;
-        }
-
-        .stat-card-cpu .stat-card-icon i {
-            color: #3498db;
-        }
-
-        .stat-card-memory {
-            border-top-color: #9b59b6;
-        }
-
-        .stat-card-memory .stat-card-icon i {
-            color: #9b59b6;
-        }
-
-        .stat-card-disk {
-            border-top-color: #f1c40f;
-        }
-
-        .stat-card-disk .stat-card-icon i {
-            color: #f1c40f;
-        }
-
-        .stat-card-temperature {
-            border-top-color: #e74c3c;
-        }
-
-        .stat-card-temperature .stat-card-icon i {
-            color: #e74c3c;
-        }
-
-        .core-usage-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 15px;
-            margin-top: 15px;
-        }
-
-        .core-item {
-            background: var(--light);
-            padding: 12px;
-            border-radius: var(--radius-sm);
-            text-align: center;
-        }
-
-        .core-label {
-            font-size: 0.85rem;
-            color: var(--gray);
-            margin-bottom: 5px;
-        }
-
-        .core-value {
-            font-weight: 600;
-            color: var(--dark);
-        }
-
-        .graph-container {
-            background: white;
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-sm);
-            padding: 25px;
-            margin-bottom: 30px;
-        }
-
-        .graph-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .graph-title {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--secondary);
-            display: flex;
-            align-items: center;
-        }
-
-        .graph-title i {
-            margin-right: 10px;
-            font-size: 1.1em;
-            color: var(--primary);
-        }
-
-        .time-range-selector {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .time-range-selector button {
-            background: var(--light);
-            border: none;
-            padding: 8px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .time-range-selector button:hover {
-            background: #e0e6ed;
-        }
-
-        .time-range-selector button.active {
-            background: var(--primary);
-            color: white;
-        }
-
-        canvas {
-            width: 100% !important;
-            height: 350px !important;
-            margin-top: 10px;
-        }
-
-        .toggle-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            box-shadow: var(--shadow-sm);
-            transition: var(--transition);
-        }
-
-        .toggle-btn:hover {
-            background: #2980b9;
-        }
-
-        .toggle-btn i {
-            margin-right: 8px;
-        }
-
-        @media (max-width: 768px) {
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-            .graph-header {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .time-range-selector {
-                margin-top: 15px;
-                width: 100%;
-                justify-content: center;
-            }
-            canvas {
-                height: 280px !important;
-            }
-        }
-    </style>
+    <title>Ulrik: chips, physics simulations and apps</title>
+    <meta name="description" content="Projects by Ulrik: a protocol emulator chip, an optics simulator you can run in the browser, and an Android music player.">
+    <meta property="og:title" content="Ulrik: chips, physics simulations and apps">
+    <meta property="og:description" content="A protocol emulator chip, an optics simulator you can run in the browser, and an Android music player.">
+    <meta property="og:image" content="https://ulriktj.github.io/assets/preview.jpg">
+    <meta property="og:url" content="https://ulriktj.github.io/">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/index.css">
+    <link rel="stylesheet" href="assets/site.css">
 </head>
 
 <body>
-    <nav>
-        <div class="nav-container">
-            <a href="index.html" class="navbar-brand">Server Monitor</a>
-            <div class="nav-links">
-                <a href="index.html" class="nav-link active"><i class="bi bi-cpu"></i> Server Stats</a>
-                <a href="simulator.html" class="nav-link"><i class="bi bi-lightbulb"></i> Optic Simulator</a>
-                <a href="mathcad.html" class="nav-link"><i class="bi bi-calculator"></i> Mathcad Converter</a>
+    <header class="top">
+        <nav aria-label="Main">
+            <a class="brand" href="index.html">Ulrik</a>
+            <div>
+                <a href="index.html" aria-current="page">Projects</a>
+                <a href="simulator.html">Simulator</a>
+                <a href="mathcad.html">Converter</a>
+                <a href="server.html">Server</a>
+                <a href="https://github.com/UlrikTJ">GitHub</a>
             </div>
+        </nav>
+        <div class="intro">
+            <h1>I design chips, simulate physics and build the software around them.</h1>
+            <p>I'm Ulrik. Here's some of what I've made, and you can try parts of it right here.</p>
         </div>
-    </nav>
-    
-    <div class="container">
-        <header class="page-header">
-            <h1>Server Status Dashboard</h1>
-            <p>Real-time performance metrics and system health</p>
-            <p id="status-message" role="status"></p>
-        </header>
-        
-        <div class="stats-grid">
-            <div class="stat-card stat-card-cpu">
-                <div class="stat-card-header">
-                    <div class="stat-card-icon">
-                        <i class="bi bi-cpu"></i>
-                    </div>
-                    <div class="stat-card-title">CPU Usage</div>
-                </div>
-                <div class="stat-card-value" id="cpu-usage">Loading...</div>
-                <button class="toggle-btn" onclick="toggleCores()">
-                    <i class="bi bi-grid-3x3-gap"></i> <span id="toggle-text">Show Cores</span>
-                </button>
-                <div id="core-usage" style="display: none; margin-top: 15px;">
-                    <div class="core-usage-grid">
-                        <!-- Per-core usage will be populated here -->
-                    </div>
-                </div>
-            </div>
-            
-            <div class="stat-card stat-card-memory">
-                <div class="stat-card-header">
-                    <div class="stat-card-icon">
-                        <i class="bi bi-memory"></i>
-                    </div>
-                    <div class="stat-card-title">Memory Usage</div>
-                </div>
-                <div class="stat-card-value" id="memory-usage">Loading...</div>
-            </div>
-            
-            <div class="stat-card stat-card-disk">
-                <div class="stat-card-header">
-                    <div class="stat-card-icon">
-                        <i class="bi bi-hdd"></i>
-                    </div>
-                    <div class="stat-card-title">Disk Usage</div>
-                </div>
-                <div class="stat-card-value" id="disk-usage">Loading...</div>
-            </div>
-            
-            <div class="stat-card stat-card-temperature">
-                <div class="stat-card-header">
-                    <div class="stat-card-icon">
-                        <i class="bi bi-thermometer-half"></i>
-                    </div>
-                    <div class="stat-card-title">Temperatures</div>
-                </div>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
-                    <div>
-                        <div style="font-size: 0.9rem; color: var(--gray);">CPU</div>
-                        <div style="font-size: 1.4rem; font-weight: 600;" id="cpu-temp">...</div>
-                    </div>
-                    <div>
-                        <div style="font-size: 0.9rem; color: var(--gray);">GPU</div>
-                        <div style="font-size: 1.4rem; font-weight: 600;" id="gpu-temp">...</div>
-                    </div>
-                    <div>
-                        <div style="font-size: 0.9rem; color: var(--gray);">NVMe</div>
-                        <div style="font-size: 1.4rem; font-weight: 600;" id="nvme-temp">...</div>
-                    </div>
-                    <div>
-                        <div style="font-size: 0.9rem; color: var(--gray);">GPU Usage</div>
-                        <div style="font-size: 1.4rem; font-weight: 600;" id="gpu-usage">...</div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="stat-card">
-                <div class="stat-card-header">
-                    <div class="stat-card-icon">
-                        <i class="bi bi-clock-history"></i>
-                    </div>
-                    <div class="stat-card-title">System Uptime</div>
-                </div>
-                <div class="stat-card-value" id="uptime">Loading...</div>
-            </div>
-        </div>
+        <figure>
+            <img src="assets/light-into-fiber.webp" width="1800" height="540"
+                alt="Simulated light waves travelling along a narrow waveguide, then spreading into an optical fiber">
+            <figcaption>
+                Light leaving a 2 μm wide waveguide and entering an optical fiber, calculated with the simulator on this site.
+                <a href="simulator.html">Run your own simulation</a>
+            </figcaption>
+        </figure>
+    </header>
 
-        <div class="graph-container">
-            <div class="graph-header">
-                <h3 class="graph-title"><i class="bi bi-cpu"></i> CPU Utilization</h3>
-                <div class="time-range-selector" id="cpu-range-selector">
-                    <button onclick="setTimeRange('10min', 'cpu')">10min</button>
-                    <button onclick="setTimeRange('hour', 'cpu')">1h</button>
-                    <button onclick="setTimeRange('day', 'cpu')">1d</button>
-                    <button onclick="setTimeRange('week', 'cpu')">1w</button>
-                    <button onclick="setTimeRange('month', 'cpu')">1mo</button>
-                    <button onclick="setTimeRange('6month', 'cpu')">6mo</button>
-                    <button onclick="setTimeRange('year', 'cpu')">1y</button>
+    <main>
+        <article class="project">
+            <div>
+                <img src="assets/matchwire-layout.webp" width="1000" height="600" loading="lazy"
+                    alt="Close-up of the MatchWire chip layout, with rows of coloured logic cells">
+                <div class="rules" id="rules">
+                    <p>Click the inputs. Every rule checks them at the same moment.</p>
+                    <table>
+                        <thead></thead>
+                        <tbody></tbody>
+                    </table>
+                    <p class="note">A simplified example. X means "don't care", and the top match wins.</p>
                 </div>
             </div>
-            <canvas id="cpuGraph"></canvas>
-        </div>
-
-        <div class="graph-container">
-            <div class="graph-header">
-                <h3 class="graph-title"><i class="bi bi-hdd-stack"></i> Memory & Disk Usage</h3>
-                <div class="time-range-selector" id="memory-range-selector">
-                    <button onclick="setTimeRange('10min', 'memory')">10min</button>
-                    <button onclick="setTimeRange('hour', 'memory')">1h</button>
-                    <button onclick="setTimeRange('day', 'memory')">1d</button>
-                    <button onclick="setTimeRange('week', 'memory')">1w</button>
-                    <button onclick="setTimeRange('month', 'memory')">1mo</button>
-                    <button onclick="setTimeRange('6month', 'memory')">6mo</button>
-                    <button onclick="setTimeRange('year', 'memory')">1y</button>
-                </div>
+            <div>
+                <h2>MatchWire</h2>
+                <p class="lead">A chip that checks its whole program at once, every clock cycle.</p>
+                <p>A CPU keeps its program in SRAM and works through it one instruction at a time. MatchWire keeps its
+                    program right in the flip-flops. All 48 rules are compared with the inputs in the same clock cycle, and
+                    the winning rule decides what the pins do next.</p>
+                <p>The rules are ternary: each bit has to be 0, has to be 1, or doesn't matter. One rule can then cover a
+                    whole group of situations, so 48 are enough to speak protocols like I²C, CAN and Ethernet. There are
+                    43 ready-made programs so far.</p>
+                <p>I made it for the Jane Street Protocol Emulator ASIC Competition, on Tiny Tapeout's 130 nm process.</p>
+                <p class="made-with">Chisel, Verilog, Python, formal verification</p>
+                <p class="links">
+                    <a class="button" href="https://ulriktj.github.io/matchwire-asic/">See the chip in 3D</a>
+                    <a href="https://github.com/UlrikTJ/matchwire-asic">Code</a>
+                </p>
             </div>
-            <canvas id="memoryGraph"></canvas>
-        </div>
+        </article>
 
-        <div class="graph-container">
-            <div class="graph-header">
-                <h3 class="graph-title"><i class="bi bi-thermometer"></i> Temperature Trends</h3>
-                <div class="time-range-selector" id="temp-range-selector">
-                    <button onclick="setTimeRange('10min', 'temp')">10min</button>
-                    <button onclick="setTimeRange('hour', 'temp')">1h</button>
-                    <button onclick="setTimeRange('day', 'temp')">1d</button>
-                    <button onclick="setTimeRange('week', 'temp')">1w</button>
-                    <button onclick="setTimeRange('month', 'temp')">1mo</button>
-                    <button onclick="setTimeRange('6month', 'temp')">6mo</button>
-                    <button onclick="setTimeRange('year', 'temp')">1y</button>
-                </div>
+        <article class="project">
+            <img src="assets/taper-field.webp" width="900" height="440" loading="lazy"
+                alt="Simulated light squeezed along a tapered waveguide until it leaves the tip in circular waves">
+            <div>
+                <h2>Waveguide coupling simulator</h2>
+                <p class="lead">How much light makes it from a tiny pillar into an optical fiber?</p>
+                <p>The solver splits the structure into layers, finds the modes of light in each one, and follows
+                    them through with scattering matrices.</p>
+                <p>Leif Pedersen, Malthe Sierslev and I wrote the research code for a project at DTU. I then turned it
+                    into a page where you can drag the sliders and watch the light change.</p>
+                <p class="made-with">Python, NumPy, SciPy, Flask</p>
+                <p class="links">
+                    <a class="button" href="simulator.html">Run a simulation</a>
+                    <a href="https://github.com/PedersenL/Micropillar-Coupling-Simulation/blob/main/Project_Paper.pdf">Paper</a>
+                    <a href="https://github.com/PedersenL/Micropillar-Coupling-Simulation">Research code</a>
+                </p>
             </div>
-            <canvas id="temperatureGraph"></canvas>
-        </div>
-    </div>
+        </article>
 
-  <script src="assets/config.js"></script>
-  <script src="assets/dashboard.js"></script>
+        <article class="project">
+            <div class="icon"><img src="assets/mp3player-icon.webp" width="320" height="320" loading="lazy"
+                    alt="Mp3Player's icon, a neon music note"></div>
+            <div>
+                <h2>Mp3Player</h2>
+                <p class="lead">A music player for people who skip to the good part.</p>
+                <p>It splits every song into its intro, verses, chorus and so on, and you pick which ones to play. Skip a
+                    long intro, drop a guest verse, or just play the choruses. The jumps land on the beat, so they don't
+                    sound like someone hit fast forward.</p>
+                <p>You also get to mess with the shuffle. Make a song up to five times more likely, or ten times less. It
+                    pays attention, too: songs you keep skipping come up less, and songs you skip to come up more.</p>
+                <p class="made-with">Android, Kotlin, Python, audio analysis</p>
+                <p class="links">
+                    <a class="button" href="https://github.com/UlrikTJ/Mp3Player/releases">Get the app</a>
+                    <a href="https://github.com/UlrikTJ/Mp3Player">Code</a>
+                </p>
+            </div>
+        </article>
+
+        <section class="more" aria-labelledby="more">
+            <h2 id="more">Smaller projects</h2>
+            <div class="grid">
+                <article>
+                    <img src="assets/graphene-transport.webp" width="1000" height="353" loading="lazy"
+                        alt="Arrows showing current flowing around defects in a strip of graphene">
+                    <h3>Electrons in warm graphene</h3>
+                    <p>How do heat and defects change the current through a graphene ribbon? A group project that combines
+                        molecular dynamics with Green's functions.</p>
+                    <a href="https://github.com/UlrikTJ/TemperatureDependantTransport">Code</a>
+                </article>
+                <article>
+                    <p class="sample" aria-hidden="true"><code>(/ x (^ y 2))</code><span><i>x</i><i>y</i>²</span></p>
+                    <h3>Mathcad to LaTeX</h3>
+                    <p>Copy an equation from Mathcad and get LaTeX you can paste into a report.</p>
+                    <a href="mathcad.html">Convert an equation</a>
+                    <a href="https://github.com/UlrikTJ/Mathcad2LaTex">Code</a>
+                </article>
+                <article>
+                    <p class="sample live" id="live" role="status">Checking the server</p>
+                    <h3>The server behind this site</h3>
+                    <p>I run my own Linux server for the simulator, my files and my notes. It has been recording its own
+                        health for over a year.</p>
+                    <a href="server.html">See the live stats</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>The code for this site is <a href="https://github.com/UlrikTJ/UlrikTJ.github.io">on GitHub</a>. <a href="privacy.html">Privacy</a></p>
+    </footer>
+
+    <script src="assets/config.js"></script>
+    <script src="assets/portfolio.js"></script>
 </body>
 
 </html>

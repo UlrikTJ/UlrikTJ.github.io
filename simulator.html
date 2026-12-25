@@ -1,408 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Optic Simulator</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="assets/style.css">
-    <style>
-        .slider-row {
-          margin-bottom: 25px;
-          position: relative;
-        }
-
-        .slider-row label {
-          display: block;
-          margin-bottom: 8px;
-          font-weight: 500;
-          font-size: 14px;
-          color: var(--secondary);
-        }
-
-        .slider-row .form-range {
-          height: 5px;
-        }
-
-        .slider-row .form-range::-webkit-slider-thumb {
-          background: var(--primary);
-          box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
-
-        .value-display {
-          display: inline-block;
-          width: 60px;
-          text-align: center;
-          background-color: var(--primary);
-          color: white;
-          padding: 2px 8px;
-          border-radius: 20px;
-          position: absolute;
-          right: 0;
-          top: 0;
-          font-size: 13px;
-          font-weight: 600;
-        }
-
-        #resultsContainer {
-          margin-top: 25px;
-          padding: 20px;
-          border-radius: 8px;
-          background-color: white;
-          box-shadow: 0 2px 15px rgba(0,0,0,0.05);
-        }
-
-        .results-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-          gap: 15px;
-          margin: 15px 0;
-        }
-
-        .result-item {
-          padding: 15px;
-          border-radius: 8px;
-          background: var(--light);
-          text-align: center;
-        }
-
-        .result-item strong {
-          display: block;
-          font-size: 24px;
-          color: var(--primary);
-          margin-bottom: 5px;
-        }
-
-        .result-item span {
-          font-size: 14px;
-          color: var(--secondary);
-        }
-
-        .visualization-container {
-          background: white;
-          border-radius: 12px;
-          overflow: hidden;
-          box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-          margin: 30px 0;
-        }
-
-        .viz-title {
-          padding: 15px 20px;
-          background-color: var(--primary);
-          color: white;
-          font-weight: 600;
-          font-size: 18px;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-        }
-
-        .viz-title i {
-          margin-right: 10px;
-        }
-
-        .viz-content {
-          padding: 20px;
-        }
-
-        #simulationImage {
-          width: 100%;
-          border-radius: 8px;
-          box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-
-        .parameter-group {
-          background-color: rgba(52, 152, 219, 0.05);
-          border-left: 4px solid var(--primary);
-          padding: 15px;
-          border-radius: 8px;
-          margin-bottom: 25px;
-        }
-
-        .parameter-group h4 {
-          font-size: 16px;
-          margin-bottom: 15px;
-          color: var(--primary);
-        }
-
-        .loading {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          min-height: 200px;
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waveguide coupling simulator</title>
+    <meta name="description" content="See how much light gets from a tiny waveguide into an optical fiber. Runs live in the browser.">
+    <meta property="og:title" content="Waveguide coupling simulator">
+    <meta property="og:description" content="See how much light gets from a tiny waveguide into an optical fiber. Runs live in the browser.">
+    <meta property="og:image" content="https://ulriktj.github.io/assets/preview.jpg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/index.css">
+    <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-    <nav>
-        <div class="nav-container">
-            <a href="index.html" class="navbar-brand">Server Monitor</a>
-            <div class="nav-links">
-                <a href="index.html" class="nav-link"><i class="bi bi-cpu"></i> Server Stats</a>
-                <a href="simulator.html" class="nav-link active"><i class="bi bi-lightbulb"></i> Optic Simulator</a>
-                <a href="mathcad.html" class="nav-link"><i class="bi bi-calculator"></i> Mathcad Converter</a>
-            </div>
-        </div>
-    </nav>
 
-  <div class="container">
-    <header class="page-header">
-      <h1>Waveguide Coupling Simulator</h1>
-      <p>Simulate the optical field distribution and coupling efficiency from a waveguide into an optical fiber</p>
+<body>
+    <header class="top">
+        <nav aria-label="Main">
+            <a class="brand" href="index.html">Ulrik</a>
+            <div>
+                <a href="index.html">Projects</a>
+                <a href="simulator.html" aria-current="page">Simulator</a>
+                <a href="mathcad.html">Converter</a>
+                <a href="server.html">Server</a>
+                <a href="https://github.com/UlrikTJ">GitHub</a>
+            </div>
+        </nav>
+        <div class="intro">
+            <h1>Get the light into the fiber</h1>
+            <p>A waveguide thinner than a hair has to hand its light over to an optical fiber. Change the shape and see how much makes it across.</p>
+        </div>
     </header>
 
-    <div class="row">
-      <div class="col-lg-4">
-        <div class="card">
-          <div class="card-header">
-            <span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><span><i class="bi bi-sliders"></i> Parameters</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span>
-          </div>
-          <div class="card-body">
-            <div class="parameter-group">
-              <h4><i class="bi bi-rulers"></i> Dimensions</h4>
-              <div class="slider-row">
-                <label for="structureTypeSelect">Structure Type:</label>
-                <select 
-                  class="form-select" 
-                  id="structureTypeSelect" 
-                  onchange="updateStructureTypeFields()">
-                  <option value="ar_coating" selected>AR Coating</option>
-                  <option value="flat">Flat Structure</option>
-                  <option value="taper">Tapered Structure</option>
-                </select>
-              </div>
-              <div class="slider-row">
-                <label for="fiberTypeSelect">Fiber Type:</label>
-                <select 
-                  class="form-select" 
-                  id="fiberTypeSelect" 
-                  onchange="updateFiberTypeFields()">
-                  <option value="custom" selected>Custom Settings</option>
-                  <option value="UHNA3">UHNA3 (1.8 μm core, 800nm wavelength)</option>
-                  <option value="780HP">780HP (4.4 μm core, 900nm wavelength)</option>
-                </select>
-              </div>
-              <div class="slider-row">
-                <label for="radiusSlider">Outer Radius (μm):</label>
-                <input
-                  type="range"
-                  class="form-range"
-                  id="radiusSlider"
-                  min="1"
-                  max="20"
-                  step="1"
-                  value="10"
-                  oninput="updateLabel('radiusLabel', this.value)"
-                />
-                <span id="radiusLabel" class="value-display">10</span>
-              </div>
-    
-              <div class="slider-row">
-                <label for="innerRadiusSlider">Inner Radius (nm):</label>
-                <input
-                  type="range"
-                  class="form-range"
-                  id="innerRadiusSlider"
-                  min="100"
-                  max="3000"
-                  step="100"
-                  value="2100"
-                  oninput="updateLabel('innerRadiusLabel', this.value)"
-                />
-                <span id="innerRadiusLabel" class="value-display">2100</span>
-              </div>
-              
-              <div class="slider-row" id="glassSizeRow">
-                <label for="glassSizeSlider">Fiber Core Diameter (μm):</label>
-                <input
-                  type="range"
-                  class="form-range"
-                  id="glassSizeSlider"
-                  min="0.5"
-                  max="10"
-                  step="0.1"
-                  value="1.8"
-                  oninput="updateLabel('glassSizeLabel', this.value)"
-                />
-                <span id="glassSizeLabel" class="value-display">1.8</span>
-              </div>
-              
-              <div class="slider-row">
-                <label for="taperAngleSlider">Taper Angle (degrees):</label>
-                <input
-                  type="range"
-                  class="form-range"
-                  id="taperAngleSlider"
-                  min="1"
-                  max="90"
-                  step="1"
-                  value="5"
-                  oninput="updateLabel('taperAngleLabel', this.value)"
-                />
-                <span id="taperAngleLabel" class="value-display">5</span>
-              </div>
-              <div class="slider-row" id="arCoatingThicknessRow" style="display: none;">
-                <label for="arThicknessSlider">AR Coating Thickness (nm):</label>
-                <input
-                  type="range"
-                  class="form-range"
-                  id="arThicknessSlider"
-                  min="10"
-                  max="500"
-                  step="1"
-                  value="88"
-                  oninput="updateLabel('arThicknessLabel', this.value)"
-                />
-                <span id="arThicknessLabel" class="value-display">88</span>
-              </div>
-              
-              <div class="slider-row" id="arCoatingIndexRow" style="display: none;">
-                <label for="arIndexSlider">AR Coating Index:</label>
-                <input
-                  type="range"
-                  class="form-range"
-                  id="arIndexSlider"
-                  min="1.0"
-                  max="3.5"
-                  step="0.1"
-                  value="2.3"
-                  oninput="updateLabel('arIndexLabel', this.value)"
-                />
-                <span id="arIndexLabel" class="value-display">2.3</span>
-              </div>
-            </div>
-            
-            <div class="parameter-group">
-              <h4><i class="bi bi-water"></i> Materials</h4>
-              
-              <div class="slider-row">
-                <label for="n1Slider">Core Refractive Index (n1):</label>
-                <input
-                  type="range"
-                  class="form-range"
-                  id="n1Slider"
-                  min="1.0"
-                  max="5"
-                  step="0.0001"
-                  value="3.5"
-                  oninput="updateLabel('n1Label', this.value)"
-                />
-                <span id="n1Label" class="value-display">3.5</span>
-              </div>
-              
-              <div class="slider-row">
-                <label for="n2Slider">Cladding Index (n2):</label>
-                <input
-                  type="range"
-                  class="form-range"
-                  id="n2Slider"
-                  min="1.0" 
-                  max="2.0"
-                  step="0.0001"
-                  value="1.0"
-                  oninput="updateLabel('n2Label', this.value)"
-                />
-                <span id="n2Label" class="value-display">1.0</span>
-              </div>
-              
-              <div class="slider-row">
-                <label for="glassIndexSlider">Fiber Core Index:</label>
-                <input
-                  type="range"
-                  class="form-range"
-                  id="glassIndexSlider"
-                  min="1.0"
-                  max="2.0"
-                  step="0.0001"
-                  value="1.49"
-                  oninput="updateLabel('glassIndexLabel', this.value)"
-                />
-                <span id="glassIndexLabel" class="value-display">1.49</span>
-              </div>
-
-              <div class="slider-row">
-                <label for="glassCladdingSlider">Fiber Cladding Index:</label>
-                <input
-                  type="range"
-                  class="form-range"
-                  id="glassCladdingSlider"
-                  min="1.0"
-                  max="2.0"
-                  step="0.0001"
-                  value="1.4533"
-                  oninput="updateLabel('glassCladdingLabel', this.value)"
-                />
-                <span id="glassCladdingLabel" class="value-display">1.4533</span>
-              </div>
-            </div>
-            
-            <div class="parameter-group">
-              <h4><i class="bi bi-grid-1x2"></i> Simulation Settings</h4>
-              
-              <div class="slider-row">
-                <label for="modesSlider">Number of Modes:</label>
-                <input
-                  type="range"
-                  class="form-range"
-                  id="modesSlider"
-                  min="10"
-                  max="150"
-                  step="10"
-                  value="100"
-                  oninput="updateLabel('modesLabel', this.value)"
-                />
-                <span id="modesLabel" class="value-display">100</span>
-              </div>
-              
-              <div class="slider-row">
-                <label for="glassDistanceSlider">Distance to Fiber (nm):</label>
-                <input
-                  type="range"
-                  class="form-range"
-                  id="glassDistanceSlider"
-                  min="1"
-                  max="100"
-                  step="1"
-                  value="1"
-                  oninput="updateLabel('glassDistanceLabel', this.value)"
-                />
-                <span id="glassDistanceLabel" class="value-display">1</span>
-              </div>
-              
-              <div class="slider-row">
-                <label for="wavelengthSlider">Wavelength (nm):</label>
-                <input
-                  type="range"
-                  class="form-range"
-                  id="wavelengthSlider"
-                  min="800"
-                  max="1600"
-                  step="10"
-                  value="950"
-                  oninput="updateLabel('wavelengthLabel', this.value)"
-                />
-                <span id="wavelengthLabel" class="value-display">950</span>
-              </div>
-            </div>
-    
-            <button id="runButton" onclick="runSimulation()" class="btn btn-primary w-100 mt-3">
-              <i class="bi bi-play-fill"></i> Run Simulation
-            </button>
-          </div>
+    <main>
+        <div class="tool">
+            <section class="result" aria-label="Result">
+                <p class="efficiency"><strong id="efficiency">–</strong> <span id="status" role="status">Calculating</span></p>
+                <img id="field" width="1040" height="545" alt="The electric field, travelling from the waveguide on the left into the fiber on the right" hidden>
+                <p class="note">Light enters from the left. Blue and orange are the two signs of the electric field, so
+                    one blue and one orange stripe make one wavelength. The thin white lines are the edges of the
+                    waveguide and the fiber's core.</p>
+            </section>
+            <form id="controls" aria-label="Settings"></form>
         </div>
-      </div>
-      
-      <div class="col-lg-8">
-        <div id="resultsContainer" class="mb-4">
-          <h3>Set your parameters and run the simulation</h3>
-          <p>Adjust the sliders on the left to configure your waveguide structure, then click "Run Simulation" to see results.</p>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <script src="assets/config.js"></script>
-  <script src="assets/simulator.js"></script>
+        <section class="try" aria-labelledby="try">
+            <h2 id="try">Three ways to end a waveguide</h2>
+            <div class="grid">
+                <article>
+                    <h3>Just cut it off</h3>
+                    <p>Light slows down in the waveguide and speeds up in the glass. The sudden change makes part of it
+                        bounce back.</p>
+                    <button type="button" data-example="flat">Try a flat end</button>
+                </article>
+                <article>
+                    <h3>Add a thin coating</h3>
+                    <p>A layer a quarter of a wavelength thick reflects light too, but out of step, so the two reflections
+                        largely cancel out.</p>
+                    <button type="button" data-example="coating">Try a coating</button>
+                </article>
+                <article>
+                    <h3>Sharpen it to a tip</h3>
+                    <p>The light gets squeezed out of the narrowing tip. Here it then spreads out in every direction, and the
+                        fiber only catches a little of it.</p>
+                    <button type="button" data-example="taper">Try a tip</button>
+                </article>
+            </div>
+        </section>
+
+        <section class="about" aria-labelledby="how">
+            <h2 id="how">How it works</h2>
+            <p>The structure is cut into layers. In each layer, the solver finds the shapes light can travel in, called
+                modes. Scattering matrices then work out what passes through and what's reflected at every boundary.</p>
+            <p>Leif Pedersen, Malthe Sierslev and I wrote the research code for a project at DTU. The
+                <a href="https://github.com/PedersenL/Micropillar-Coupling-Simulation/blob/main/Project_Paper.pdf">paper</a>
+                has the theory and results, and the
+                <a href="https://github.com/PedersenL/Micropillar-Coupling-Simulation">research code</a> is on GitHub.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Next: <a href="mathcad.html">turn Mathcad equations into LaTeX</a></p>
+    </footer>
+
+    <script src="assets/config.js"></script>
+    <script src="assets/simulator.js"></script>
 </body>
+
 </html>

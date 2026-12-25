@@ -10,10 +10,19 @@ import io
 from functools import lru_cache
 
 import numpy as np
+from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.figure import Figure
 from scipy.linalg import eig, inv
 from scipy.optimize import root_scalar
 from scipy.special import jv
+
+LEAD_IN = 3e-6  # extra waveguide to draw, in metres
+
+# The website's colours: blue and orange for the two signs of the field.
+BACKGROUND = '#0c1220'
+TEXT = '#c3cede'
+FIELD_COLORS = LinearSegmentedColormap.from_list(
+    'field', ['#9ad4ff', '#2f8fe0', '#123a63', BACKGROUND, '#6b3412', '#f08a2c', '#ffdfa8'])
 
 def N_lmcalc(m:int,k_ml,R:float):
     return -R**2/2*jv(m-1, k_ml[m]*R)*jv(m+1, k_ml[m]*R)
@@ -186,17 +195,26 @@ def field_distribution(dim, solution, hlist, R):
     field[:, dim//2-1::-1] = field[:, dim//2:]  # m = 0 is symmetric around the axis
     return field
 
-def encode_heatmap(field, R, height):
+def encode_heatmap(field, R, hlist, Rvalues):
+    """PNG of the field, with light travelling left to right and the cores outlined."""
     # Figure rather than pyplot: pyplot isn't thread safe and keeps figures alive.
-    fig = Figure(figsize=(8, 5))
+    fig = Figure(figsize=(9, 4.4), facecolor=BACKGROUND)
     ax = fig.subplots()
-    image = ax.imshow(field, origin='lower', cmap='viridis', aspect='auto',
-                      extent=[-R*1e6, R*1e6, 0, height*1e6])
-    fig.colorbar(image, ax=ax, label='Electric field (a.u.)')
-    ax.set_xlabel('Width (μm)')
-    ax.set_ylabel('Height (μm)')
+    limit = np.percentile(abs(field), 99.7) or 1
+    length = hlist[-1]*1e6
+    ax.imshow(field.T, origin='lower', cmap=FIELD_COLORS, aspect='auto', vmin=-limit, vmax=limit,
+              extent=[0, length, -R*1e6, R*1e6])
+    for side in (1, -1):
+        ax.stairs(side*np.array(Rvalues)*1e6, np.array(hlist)*1e6, baseline=None,
+                  color='white', alpha=0.45, linewidth=0.8)
+    view = min(R, max(3e-6, 2*max(Rvalues)))*1e6
+    ax.set(xlim=(0, length), ylim=(-view, view), xlabel='Distance (μm)', ylabel='Width (μm)')
+    ax.tick_params(colors=TEXT)
+    ax.xaxis.label.set_color(TEXT)
+    ax.yaxis.label.set_color(TEXT)
+    ax.spines[:].set_visible(False)
     buf = io.BytesIO()
-    fig.savefig(buf, format='png', dpi=100, bbox_inches='tight')
+    fig.savefig(buf, format='png', dpi=130, bbox_inches='tight')
     return 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()
 
 def build_stack(
@@ -256,11 +274,15 @@ def simulate_optical_structure(
         type_of_structure, inner_radius, n1, n2, taper_angle, n_ar,
         thickness_of_ar_coating, glass_distance, glass_index, glass_cladding_index, glass_size
     )
+    # Draw a longer waveguide and fiber. Only their lengths change, and light enters in a
+    # single mode, so this doesn't affect the efficiency.
+    hlist = [0] + [h + LEAD_IN for h in hlist[1:-1]]
+    hlist.append(hlist[-1] + max(8e-6, 0.35*hlist[-1]))
     efficiency, solution = solve_stack(
         n1list, n2list, Rvalues, hlist, outer_radius, number_of_modes, 2*np.pi/wavelength
     )
     result = {'efficiency': float(efficiency*100)}
     if return_image:
         field = np.real(field_distribution(1000, solution, hlist, outer_radius))
-        result['heatmap'] = encode_heatmap(field, outer_radius, hlist[-1])
+        result['heatmap'] = encode_heatmap(field, outer_radius, hlist, Rvalues)
     return result
