@@ -30,7 +30,8 @@ ALLOWED_ORIGINS = ["https://ulriktj.github.io", r"http://localhost:\d+"]
 
 STRUCTURES = ("ar_coating", "flat", "taper")
 
-# JSON name: (simulator argument, default, lowest, highest). Lengths are in metres.
+# JSON name: (simulator argument, default, lowest, highest). Lengths are in metres,
+# and glassSize is the radius of the fiber's core.
 SIMULATION_PARAMS = {
     "outerRadius": ("outer_radius", 10e-6, 1e-6, 20e-6),
     "innerRadius": ("inner_radius", 1e-6, 1e-8, 10e-6),
@@ -40,7 +41,7 @@ SIMULATION_PARAMS = {
     "wavelength": ("wavelength", 950e-9, 400e-9, 2000e-9),
     "glassIndex": ("glass_index", 1.49, 1, 5),
     "glassCladdingIndex": ("glass_cladding_index", 1.0, 1, 5),
-    "glassSize": ("glass_size", 1.8e-6, 1e-7, 20e-6),
+    "glassSize": ("glass_size", 0.9e-6, 1e-7, 20e-6),
     "glassDistance": ("glass_distance", 1e-9, 0, 10e-6),
     "taperAngle": ("taper_angle", 5.0, 1, 90),
     "arIndex": ("n_ar", 1.9, 1, 5),
